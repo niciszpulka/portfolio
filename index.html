@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>katarzyna nitka · portfolio</title>
+  <meta name="description" content="Portfolio of Katarzyna Nitka, multidisciplinary designer: brand design, posters, personal brand, social media and photography." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Lexend+Exa:wght@300;400&family=Lexend:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- top navigation -->
+  <header class="topbar" id="topbar">
+    <a href="#home" class="topbar__logo">niciszpulka</a>
+    <nav class="topbar__nav">
+      <a href="#about">about</a>
+      <a href="#work">work</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </header>
+
+  <!-- hero -->
+  <section class="hero" id="home">
+    <div class="hero__panel">
+      <h1 class="hero__title" aria-label="portfolio">
+        <span class="hero__line">PORTFOLIO</span>
+        <span class="hero__line hero__line--stars">P<i class="star">★</i>RTF<i class="star">★</i>LI<i class="star">★</i></span>
+        <span class="hero__line">PORTFOLIO</span>
+      </h1>
+      <p class="hero__name">katarzyna nitka</p>
+    </div>
+    <a href="#about" class="hero__scroll" aria-label="scroll down">scroll <span>↓</span></a>
+  </section>
+
+  <!-- about -->
+  <section class="about" id="about">
+    <div class="about__photo reveal">
+      <img src="images/about/kasia.jpg" alt="Katarzyna Nitka" />
+    </div>
+    <div class="about__text reveal">
+      <h2 class="h2">about me</h2>
+      <p>multidisciplinary designer, mostly inspired by people close to me (strangers work too)</p>
+      <p>graphic design, sewing, photography, and whatever else keeps my brain busy</p>
+      <p>background in economics and PR, now studying social informatics with a focus on product design</p>
+      <p>currently exploring the UX research world during an internship</p>
+      <p class="about__enjoy">enjoy!</p>
+    </div>
+  </section>
+
+  <!-- work: category tabs + project grid -->
+  <section class="work" id="work">
+    <div class="tabs" id="tabs" role="tablist" aria-label="project categories"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- contact -->
+  <section class="contact" id="contact">
+    <h2 class="contact__title reveal">CONTACT ME</h2>
+    <dl class="contact__list reveal">
+      <dt>EMAIL</dt>
+      <dd>
+        <a href="mailto:katarzyna.nitka03@gmail.com">katarzyna.nitka03@gmail.com</a>
+        <button class="copy" data-copy="katarzyna.nitka03@gmail.com" type="button">copy</button>
+      </dd>
+      <dt>MOBILE</dt>
+      <dd><a href="tel:+48737745964">+48 737 745 964</a></dd>
+      <dt>INSTAGRAM</dt>
+      <dd><a href="https://www.instagram.com/niciszpulka" target="_blank" rel="noopener">@niciszpulka</a></dd>
+    </dl>
+    <p class="footer">© katarzyna nitka</p>
+  </section>
+
+  <!-- project detail modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <article class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal__close" data-close type="button" aria-label="close">×</button>
+      <div class="modal__gallery">
+        <img class="modal__img" id="modal-img" alt="" />
+        <button class="modal__nav modal__nav--prev" id="prev" type="button" aria-label="previous image">←</button>
+        <button class="modal__nav modal__nav--next" id="next" type="button" aria-label="next image">→</button>
+        <div class="modal__dots" id="dots"></div>
+      </div>
+      <div class="modal__info">
+        <p class="modal__cat" id="modal-cat"></p>
+        <h3 class="modal__title" id="modal-title"></h3>
+        <div id="modal-blocks"></div>
+        <div class="modal__pager">
+          <button type="button" id="prev-project">← previous project</button>
+          <button type="button" id="next-project">next project →</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
