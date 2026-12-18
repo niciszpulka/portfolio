@@ -11,9 +11,9 @@ const IMG = "images/projects/";
 window.CATEGORIES = [
   { id: "brand", num: "01", label: "brand design" },
   { id: "poster", num: "02", label: "poster design" },
-  { id: "personal", num: "03", label: "personal brand" },
-  { id: "social", num: "04", label: "social media" },
-  { id: "photos", num: "05", label: "some photos" },
+  { id: "social", num: "03", label: "social media" },
+  { id: "photos", num: "04", label: "some photos" },
+  // later: { id: "research", num: "05", label: "research projects" },
 ];
 
 window.PROJECTS = [
@@ -229,9 +229,9 @@ window.PROJECTS = [
     images: [IMG + "calendar-2026-1.jpg", IMG + "calendar-2026-2.jpg", IMG + "calendar-2026-3.jpg", IMG + "calendar-2024-1.jpg", IMG + "calendar-2024-2.jpg", IMG + "calendar-2024-3.jpg"],
   },
 
-  /* ---------- 03 personal brand ---------- */
+  /* ---------- 03 social media: niciszpulka (personal brand) + ESN ---------- */
   {
-    category: "personal",
+    category: "social",
     title: "niciszpulka 1.0",
     tag: "2025 | Canva",
     cover: IMG + "niciszpulka-1-jeans.jpg",
@@ -239,7 +239,7 @@ window.PROJECTS = [
     images: [IMG + "niciszpulka-1-jeans.jpg", IMG + "niciszpulka-1-inspo.jpg", IMG + "niciszpulka-1-outcome.jpg"],
   },
   {
-    category: "personal",
+    category: "social",
     title: "niciszpulka 2.0",
     tag: "2025 | Canva",
     cover: IMG + "niciszpulka-2-tote.jpg",
@@ -247,7 +247,7 @@ window.PROJECTS = [
     images: [IMG + "niciszpulka-2-tote.jpg", IMG + "niciszpulka-2-pattern.jpg", IMG + "niciszpulka-2-keychain.jpg"],
   },
   {
-    category: "personal",
+    category: "social",
     title: "niciszpulka 3.0",
     tag: "2025 | Adobe Illustrator, Canva",
     cover: IMG + "niciszpulka-3-panorama.jpg",
@@ -265,7 +265,7 @@ window.PROJECTS = [
     images: [{ src: IMG + "niciszpulka-3-panorama.jpg", panorama: true }],
   },
   {
-    category: "personal",
+    category: "social",
     title: "niciszpulka 4.0",
     tag: "2026 | Figma",
     cover: IMG + "niciszpulka-4-main.jpg",
@@ -283,7 +283,7 @@ window.PROJECTS = [
     images: [IMG + "niciszpulka-4-main.jpg", IMG + "niciszpulka-4-mention.jpg", IMG + "niciszpulka-4-totes.jpg"],
   },
   {
-    category: "personal",
+    category: "social",
     title: "niciszpulka 5.0",
     tag: "2026 | Figma",
     cover: IMG + "niciszpulka-5-chalk-bag.jpg",
@@ -291,7 +291,7 @@ window.PROJECTS = [
     images: [IMG + "niciszpulka-5-chalk-bag.jpg", IMG + "niciszpulka-5-detail-1.jpg", IMG + "niciszpulka-5-detail-2.jpg"],
   },
   {
-    category: "personal",
+    category: "social",
     title: "niciszpulka 6.0",
     tag: "2026 | Figma",
     cover: IMG + "niciszpulka-6-paracord.jpg",
@@ -299,7 +299,6 @@ window.PROJECTS = [
     images: [IMG + "niciszpulka-6-paracord.jpg", IMG + "niciszpulka-6-detail-1.jpg", IMG + "niciszpulka-6-detail-2.jpg"],
   },
 
-  /* ---------- 04 social media ---------- */
   {
     category: "social",
     title: "Erasmus Student Network",
@@ -315,7 +314,7 @@ window.PROJECTS = [
     images: [IMG + "esn-1.jpg", IMG + "esn-2.jpg", IMG + "esn-3.jpg", IMG + "esn-4.jpg"],
   },
 
-  /* ---------- 05 some photos ---------- */
+  /* ---------- 04 some photos ---------- */
   {
     category: "photos",
     title: "through your eyes",
