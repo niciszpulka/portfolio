@@ -285,16 +285,16 @@ button { font: inherit; cursor: pointer; }
   font-size: clamp(40px, 9vw, 130px); line-height: 1; margin-bottom: clamp(40px, 6vw, 80px);
 }
 .contact__list {
-  display: grid; grid-template-columns: auto auto; gap: 14px 28px; align-items: baseline;
+  display: grid; grid-template-columns: auto auto; gap: 14px 28px; align-items: center;
   font-size: clamp(15px, 1.5vw, 20px);
 }
 .contact__list dt { font-family: var(--head); font-weight: 400; text-align: right; font-size: 0.8em; }
-.contact__list dd { text-align: left; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.contact__list dd { text-align: left; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; line-height: 1.4; }
 .contact__list a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.4s var(--ease); }
 .contact__list a:hover { background-size: 100% 1px; }
 .copy {
   font-size: 11px; font-family: var(--head); border: 1px solid var(--ink); color: var(--ink);
-  background: none; border-radius: 999px; padding: 2px 10px; transition: 0.2s;
+  background: none; border-radius: 999px; padding: 3px 10px; line-height: 1.2; transition: 0.2s;
 }
 .copy:hover, .copy.is-done { background: var(--ink); color: #fff; }
 .footer { margin-top: 120px; font-size: 12px; color: var(--muted); }
