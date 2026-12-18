@@ -105,7 +105,7 @@ button { font: inherit; cursor: pointer; }
 .about__photo { overflow: hidden; border-radius: 4px; }
 .about__photo img { width: 100%; transition: transform 1.2s var(--ease); }
 .about__photo:hover img { transform: scale(1.04); }
-.h2 { font-family: var(--head); font-weight: 400; font-size: clamp(26px, 3vw, 40px); margin-bottom: 28px; }
+.h2 { font-family: var(--head); font-weight: 400; font-size: clamp(26px, 3vw, 40px); line-height: 1.2; margin-bottom: 20px; }
 .about__text p { margin-bottom: 18px; font-size: clamp(15px, 1.25vw, 18px); max-width: 46ch; }
 .about__enjoy { text-align: right; font-weight: 500; max-width: 46ch; }
 
@@ -166,7 +166,7 @@ button { font: inherit; cursor: pointer; }
 .card:focus-visible .card__media::after { opacity: 1; transform: none; }
 .card:focus-visible { outline: none; }
 .card:focus-visible .card__media { outline: 2px solid var(--ink); outline-offset: 4px; }
-.card__title { font-family: var(--head); font-weight: 400; font-size: clamp(19px, 1.7vw, 24px); margin-top: 14px; }
+.card__title { font-family: var(--head); font-weight: 400; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.2; margin-top: 14px; }
 .card__tag { font-size: 13px; color: var(--muted); }
 
 /* ---------- modal ---------- */
@@ -198,7 +198,14 @@ button { font: inherit; cursor: pointer; }
   position: absolute; inset: 0; width: 100%; height: 100%; padding: 28px 28px 44px;
   object-fit: contain; transition: opacity 0.25s;
 }
-.modal__img.is-swapping { opacity: 0; }
+.modal__img.is-swapping, .modal__pano.is-swapping { opacity: 0; }
+.modal__pano {
+  position: absolute; inset: 28px 28px 44px;
+  background-repeat: no-repeat; background-size: auto 100%; background-position: 0 50%;
+  cursor: zoom-in; transition: background-position 0.7s var(--ease), opacity 0.25s;
+}
+.modal__pano[hidden], .modal__img[hidden] { display: none; }
+.modal.is-zoomed .modal__pano { inset: 20px 70px 44px; cursor: zoom-out; }
 .modal__nav {
   position: absolute; top: 50%; transform: translateY(-50%);
   width: 44px; height: 44px; border-radius: 50%; border: 0;
@@ -213,14 +220,31 @@ button { font: inherit; cursor: pointer; }
 .modal__dots button.is-active { background: var(--ink); width: 22px; border-radius: 6px; }
 .modal__info { padding: clamp(28px, 3.5vw, 52px); overflow-y: auto; }
 .modal__cat { font-family: var(--head); font-size: 12px; color: var(--muted); margin-bottom: 8px; }
-.modal__title { font-family: var(--head); font-weight: 400; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.15; margin-bottom: 26px; }
-.block { margin-bottom: 26px; }
-.block h4 { font-family: var(--head); font-weight: 400; font-size: 18px; }
-.block .meta { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.modal__title { font-family: var(--head); font-weight: 400; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.15; margin-bottom: 2px; }
+.block { margin-top: 24px; }
+.block:first-child { margin-top: 0; }
+.block h4 { font-family: var(--head); font-weight: 400; font-size: 18px; line-height: 1.25; }
+.block .meta { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.block h4 + .meta { margin-top: 0; }
+.block:first-child h4 { margin-top: 22px; }
 .block p { font-size: 15px; margin-bottom: 8px; }
-.modal__pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 30px; padding-top: 18px; border-top: 1px solid #e6e3f3; }
+.modal__pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 32px; padding-top: 18px; border-top: 1px solid #e6e3f3; }
 .modal__pager button { background: none; border: 0; color: var(--ink); font-family: var(--head); font-size: 12px; }
 .modal__pager button:hover { text-decoration: underline; }
+
+/* full-screen view of the gallery */
+.modal__img { cursor: zoom-in; }
+.modal__zoom {
+  position: absolute; top: 12px; left: 12px; z-index: 2;
+  width: 38px; height: 38px; border-radius: 50%; border: 0;
+  background: rgba(255, 255, 255, 0.9); color: var(--ink); font-size: 18px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); transition: background 0.2s, color 0.2s;
+}
+.modal__zoom:hover { background: var(--ink); color: #fff; }
+.modal.is-zoomed .modal__card { width: 100vw; height: 100vh; height: 100svh; max-height: none; border-radius: 0; grid-template-columns: 1fr; }
+.modal.is-zoomed .modal__info { display: none; }
+.modal.is-zoomed .modal__gallery { height: 100%; background: #f4f3f9; }
+.modal.is-zoomed .modal__img { cursor: zoom-out; padding: 20px 70px 44px; }
 
 /* ---------- contact ---------- */
 .contact {

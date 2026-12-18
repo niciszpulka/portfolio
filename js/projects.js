@@ -3,6 +3,8 @@
  * To change text, edit the strings below.
  * To swap a picture, replace the file in /images/projects/ with one of the same name
  * (or change the file name here).
+ * An image can also be written as { src: "...", panorama: true } for very wide pictures:
+ * it is then shown at full height and split into panels in the carousel.
  */
 const IMG = "images/projects/";
 
@@ -133,7 +135,7 @@ window.PROJECTS = [
         ],
       },
     ],
-    images: [IMG + "logo-3-main.jpg", IMG + "brand-3-sketches.jpg"],
+    images: [IMG + "logo-3-main.jpg", IMG + "brand-3-sketch-1.jpg", IMG + "brand-3-sketch-2.jpg", IMG + "brand-3-sketch-3.jpg", IMG + "brand-3-spool.jpg", IMG + "brand-3-eyes.jpg"],
   },
 
   /* ---------- 02 poster design ---------- */
@@ -152,7 +154,7 @@ window.PROJECTS = [
         ],
       },
     ],
-    images: [IMG + "poster-1.jpg"],
+    images: [IMG + "poster-1.jpg", IMG + "poster-1-sketches.jpg", IMG + "poster-1-icons.jpg"],
   },
   {
     category: "poster",
@@ -170,7 +172,7 @@ window.PROJECTS = [
         ],
       },
     ],
-    images: [IMG + "poster-2.jpg"],
+    images: [IMG + "poster-2.jpg", IMG + "poster-2-references.jpg", IMG + "poster-2-process.jpg"],
   },
   {
     category: "poster",
@@ -189,7 +191,7 @@ window.PROJECTS = [
         ],
       },
     ],
-    images: [IMG + "poster-3.jpg"],
+    images: [IMG + "poster-3.jpg", IMG + "poster-3-elements.jpg", IMG + "poster-3-pattern.jpg"],
   },
   {
     category: "poster",
@@ -211,7 +213,7 @@ window.PROJECTS = [
     category: "poster",
     title: "calendar",
     tag: "2024/2026 | Figma",
-    cover: IMG + "calendar.jpg",
+    cover: IMG + "calendar-2026-2.jpg",
     blocks: [
       {
         title: "calendar",
@@ -224,7 +226,7 @@ window.PROJECTS = [
         ],
       },
     ],
-    images: [IMG + "calendar.jpg"],
+    images: [IMG + "calendar-2026-1.jpg", IMG + "calendar-2026-2.jpg", IMG + "calendar-2026-3.jpg", IMG + "calendar-2024-1.jpg", IMG + "calendar-2024-2.jpg", IMG + "calendar-2024-3.jpg"],
   },
 
   /* ---------- 03 personal brand ---------- */
@@ -232,15 +234,15 @@ window.PROJECTS = [
     category: "personal",
     title: "niciszpulka 1.0 & 2.0",
     tag: "2025 | Canva",
-    cover: IMG + "niciszpulka-1-2.jpg",
+    cover: IMG + "niciszpulka-1-jeans.jpg",
     blocks: [{ title: "niciszpulka 1.0 & 2.0", meta: "2025 | Canva", text: [] }],
-    images: [IMG + "niciszpulka-1-2.jpg"],
+    images: [IMG + "niciszpulka-1-jeans.jpg", IMG + "niciszpulka-1-inspo.jpg", IMG + "niciszpulka-1-outcome.jpg", IMG + "niciszpulka-2-tote.jpg", IMG + "niciszpulka-2-pattern.jpg", IMG + "niciszpulka-2-keychain.jpg"],
   },
   {
     category: "personal",
     title: "niciszpulka 3.0",
     tag: "2025 | Adobe Illustrator, Canva",
-    cover: IMG + "niciszpulka-3.jpg",
+    cover: IMG + "niciszpulka-3-panorama.jpg",
     blocks: [
       {
         title: "niciszpulka 3.0",
@@ -251,13 +253,14 @@ window.PROJECTS = [
         ],
       },
     ],
-    images: [IMG + "niciszpulka-3.jpg"],
+    // a wide image: { src, panorama: true } shows it full height, cut into panels you click through
+    images: [{ src: IMG + "niciszpulka-3-panorama.jpg", panorama: true }],
   },
   {
     category: "personal",
     title: "niciszpulka 4.0",
     tag: "2026 | Figma",
-    cover: IMG + "niciszpulka-4.jpg",
+    cover: IMG + "niciszpulka-4-main.jpg",
     blocks: [
       {
         title: "niciszpulka 4.0",
@@ -269,15 +272,15 @@ window.PROJECTS = [
         ],
       },
     ],
-    images: [IMG + "niciszpulka-4.jpg"],
+    images: [IMG + "niciszpulka-4-main.jpg", IMG + "niciszpulka-4-mention.jpg", IMG + "niciszpulka-4-totes.jpg"],
   },
   {
     category: "personal",
     title: "niciszpulka 5.0 & 6.0",
     tag: "2026 | Figma",
-    cover: IMG + "niciszpulka-5-6.jpg",
+    cover: IMG + "niciszpulka-5-chalk-bag.jpg",
     blocks: [{ title: "niciszpulka 5.0 & 6.0", meta: "2026 | Figma", text: [] }],
-    images: [IMG + "niciszpulka-5-6.jpg"],
+    images: [IMG + "niciszpulka-5-chalk-bag.jpg", IMG + "niciszpulka-5-detail-1.jpg", IMG + "niciszpulka-5-detail-2.jpg", IMG + "niciszpulka-6-paracord.jpg", IMG + "niciszpulka-6-detail-1.jpg", IMG + "niciszpulka-6-detail-2.jpg"],
   },
 
   /* ---------- 04 social media ---------- */
@@ -301,7 +304,7 @@ window.PROJECTS = [
     category: "photos",
     title: "through your eyes",
     tag: "2024/?",
-    cover: IMG + "through-your-eyes.jpg",
+    cover: IMG + "through-your-eyes-2.jpg",
     blocks: [
       {
         title: "through your eyes",
@@ -309,7 +312,7 @@ window.PROJECTS = [
         text: ["an ongoing series on how much context people add to art"],
       },
     ],
-    images: [IMG + "through-your-eyes.jpg"],
+    images: [IMG + "through-your-eyes-1.jpg", IMG + "through-your-eyes-2.jpg", IMG + "through-your-eyes-3.jpg", IMG + "through-your-eyes-4.jpg"],
   },
   {
     category: "photos",

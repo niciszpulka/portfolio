@@ -89,12 +89,6 @@
         </div>`
       )
       .join("");
-    const multi = p.images.length > 1;
-    prevBtn.hidden = nextBtn.hidden = !multi;
-    dots.innerHTML = multi
-      ? p.images.map((_, i) => `<button type="button" aria-label="image ${i + 1}" data-i="${i}"></button>`).join("")
-      : "";
-    showImage(0, true);
     if (!modal.classList.contains("is-open")) {
       lastFocus = document.activeElement;
       modal.classList.add("is-open");
@@ -102,33 +96,98 @@
       document.body.style.overflow = "hidden";
       modal.querySelector(".modal__close").focus({ preventScroll: true });
     }
+    buildSlides(index, 0);
     modal.querySelector(".modal__info").scrollTop = 0;
     history.replaceState(null, "", "#project/" + slug(p.title));
   }
 
   function closeModal() {
-    modal.classList.remove("is-open");
+    modal.classList.remove("is-open", "is-zoomed");
     modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
     history.replaceState(null, "", "#work/" + activeCat);
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
 
+  /*
+   * Slides: every image is one slide, except panoramas ({ src, panorama: true }),
+   * which are shown at full height and cut into as many panels as needed.
+   */
+  let slides = [];
+  const pano = document.getElementById("modal-pano");
+  const sizeCache = {};
+
+  function imageSize(src) {
+    if (sizeCache[src]) return Promise.resolve(sizeCache[src]);
+    return new Promise((res) => {
+      const im = new Image();
+      im.onload = () => res((sizeCache[src] = { w: im.naturalWidth, h: im.naturalHeight }));
+      im.onerror = () => res({ w: 1, h: 1 });
+      im.src = src;
+    });
+  }
+
+  async function buildSlides(index, startAt) {
+    const items = projects[index].images.map((it) => (typeof it === "string" ? { src: it } : it));
+    const g = img.getBoundingClientRect(); // the image box inside the gallery
+    const box = { w: g.width - 56, h: g.height - 72 }; // minus the image padding
+    const out = [];
+    for (const it of items) {
+      if (!it.panorama) { out.push({ src: it.src }); continue; }
+      const { w, h } = await imageSize(it.src);
+      const parts = Math.max(1, Math.ceil((w / h) / (box.w / box.h) - 0.15));
+      for (let k = 0; k < parts; k++) out.push({ src: it.src, part: k, parts });
+    }
+    if (index !== current) return; // user moved on while loading
+    slides = out;
+    const multi = slides.length > 1;
+    prevBtn.hidden = nextBtn.hidden = !multi;
+    dots.innerHTML = multi
+      ? slides.map((_, i) => `<button type="button" aria-label="image ${i + 1}" data-i="${i}"></button>`).join("")
+      : "";
+    showImage(Math.min(startAt, slides.length - 1), true);
+  }
+
   function showImage(i, instant) {
-    const imgs = projects[current].images;
-    imgIndex = (i + imgs.length) % imgs.length;
+    if (!slides.length) return;
+    imgIndex = (i + slides.length) % slides.length;
+    const s = slides[imgIndex];
+    const isPano = s.parts !== undefined;
+    const label = `${projects[current].title} – image ${imgIndex + 1}`;
+    const samePicture = isPano && pano.dataset.src === s.src && !pano.hidden;
     const apply = () => {
-      img.src = imgs[imgIndex];
-      img.alt = `${projects[current].title} – image ${imgIndex + 1}`;
+      img.hidden = isPano;
+      pano.hidden = !isPano;
+      if (isPano) {
+        pano.style.backgroundImage = `url("${s.src}")`;
+        pano.dataset.src = s.src;
+        pano.setAttribute("aria-label", label);
+        pano.style.backgroundPositionX = s.parts > 1 ? (s.part / (s.parts - 1)) * 100 + "%" : "50%";
+      } else {
+        img.src = s.src;
+        img.alt = label;
+      }
       img.classList.remove("is-swapping");
+      pano.classList.remove("is-swapping");
     };
-    if (instant || reduceMotion) apply();
+    if (instant || reduceMotion || samePicture) apply(); // panels of one panorama glide instead of fading
     else {
       img.classList.add("is-swapping");
+      pano.classList.add("is-swapping");
       setTimeout(apply, 200);
     }
     dots.querySelectorAll("button").forEach((d, n) => d.classList.toggle("is-active", n === imgIndex));
   }
+
+  // panel count depends on the gallery size, so recount when it changes
+  let resizeTimer;
+  function refit() {
+    if (!modal.classList.contains("is-open")) return;
+    if (!projects[current].images.some((it) => it.panorama)) return;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => buildSlides(current, 0), 150);
+  }
+  window.addEventListener("resize", refit);
 
   function stepProject(dir) {
     const list = projects;
@@ -137,6 +196,13 @@
     openModal(next);
   }
 
+  const toggleZoom = () => {
+    modal.classList.toggle("is-zoomed");
+    refit();
+  };
+  img.addEventListener("click", toggleZoom);
+  pano.addEventListener("click", toggleZoom);
+  document.getElementById("zoom").addEventListener("click", toggleZoom);
   prevBtn.addEventListener("click", () => showImage(imgIndex - 1));
   nextBtn.addEventListener("click", () => showImage(imgIndex + 1));
   dots.addEventListener("click", (e) => {
@@ -148,7 +214,7 @@
 
   document.addEventListener("keydown", (e) => {
     if (!modal.classList.contains("is-open")) return;
-    if (e.key === "Escape") closeModal();
+    if (e.key === "Escape") modal.classList.contains("is-zoomed") ? toggleZoom() : closeModal();
     if (e.key === "ArrowRight") showImage(imgIndex + 1);
     if (e.key === "ArrowLeft") showImage(imgIndex - 1);
   });
@@ -160,7 +226,7 @@
   gallery.addEventListener("touchend", (e) => {
     if (touchX === null) return;
     const dx = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(dx) > 40 && projects[current].images.length > 1) showImage(imgIndex + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 40 && slides.length > 1) showImage(imgIndex + (dx < 0 ? 1 : -1));
     touchX = null;
   });
 

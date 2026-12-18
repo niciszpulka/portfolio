@@ -78,7 +78,9 @@
     <article class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <button class="modal__close" data-close type="button" aria-label="close">×</button>
       <div class="modal__gallery">
-        <img class="modal__img" id="modal-img" alt="" />
+        <img class="modal__img" id="modal-img" alt="" title="click to enlarge" />
+        <div class="modal__pano" id="modal-pano" role="img" title="click to enlarge" hidden></div>
+        <button class="modal__zoom" id="zoom" type="button" aria-label="full screen">⤢</button>
         <button class="modal__nav modal__nav--prev" id="prev" type="button" aria-label="previous image">←</button>
         <button class="modal__nav modal__nav--next" id="next" type="button" aria-label="next image">→</button>
         <div class="modal__dots" id="dots"></div>
