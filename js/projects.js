@@ -232,11 +232,19 @@ window.PROJECTS = [
   /* ---------- 03 personal brand ---------- */
   {
     category: "personal",
-    title: "niciszpulka 1.0 & 2.0",
+    title: "niciszpulka 1.0",
     tag: "2025 | Canva",
     cover: IMG + "niciszpulka-1-jeans.jpg",
-    blocks: [{ title: "niciszpulka 1.0 & 2.0", meta: "2025 | Canva", text: [] }],
-    images: [IMG + "niciszpulka-1-jeans.jpg", IMG + "niciszpulka-1-inspo.jpg", IMG + "niciszpulka-1-outcome.jpg", IMG + "niciszpulka-2-tote.jpg", IMG + "niciszpulka-2-pattern.jpg", IMG + "niciszpulka-2-keychain.jpg"],
+    blocks: [{ title: "niciszpulka 1.0", meta: "2025 | Canva", text: [] }],
+    images: [IMG + "niciszpulka-1-jeans.jpg", IMG + "niciszpulka-1-inspo.jpg", IMG + "niciszpulka-1-outcome.jpg"],
+  },
+  {
+    category: "personal",
+    title: "niciszpulka 2.0",
+    tag: "2025 | Canva",
+    cover: IMG + "niciszpulka-2-tote.jpg",
+    blocks: [{ title: "niciszpulka 2.0", meta: "2025 | Canva", text: [] }],
+    images: [IMG + "niciszpulka-2-tote.jpg", IMG + "niciszpulka-2-pattern.jpg", IMG + "niciszpulka-2-keychain.jpg"],
   },
   {
     category: "personal",
@@ -276,11 +284,19 @@ window.PROJECTS = [
   },
   {
     category: "personal",
-    title: "niciszpulka 5.0 & 6.0",
+    title: "niciszpulka 5.0",
     tag: "2026 | Figma",
     cover: IMG + "niciszpulka-5-chalk-bag.jpg",
-    blocks: [{ title: "niciszpulka 5.0 & 6.0", meta: "2026 | Figma", text: [] }],
-    images: [IMG + "niciszpulka-5-chalk-bag.jpg", IMG + "niciszpulka-5-detail-1.jpg", IMG + "niciszpulka-5-detail-2.jpg", IMG + "niciszpulka-6-paracord.jpg", IMG + "niciszpulka-6-detail-1.jpg", IMG + "niciszpulka-6-detail-2.jpg"],
+    blocks: [{ title: "niciszpulka 5.0", meta: "2026 | Figma", text: [] }],
+    images: [IMG + "niciszpulka-5-chalk-bag.jpg", IMG + "niciszpulka-5-detail-1.jpg", IMG + "niciszpulka-5-detail-2.jpg"],
+  },
+  {
+    category: "personal",
+    title: "niciszpulka 6.0",
+    tag: "2026 | Figma",
+    cover: IMG + "niciszpulka-6-paracord.jpg",
+    blocks: [{ title: "niciszpulka 6.0", meta: "2026 | Figma", text: [] }],
+    images: [IMG + "niciszpulka-6-paracord.jpg", IMG + "niciszpulka-6-detail-1.jpg", IMG + "niciszpulka-6-detail-2.jpg"],
   },
 
   /* ---------- 04 social media ---------- */
