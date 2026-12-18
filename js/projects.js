@@ -12,7 +12,7 @@ window.CATEGORIES = [
   { id: "brand", num: "01", label: "brand design" },
   { id: "poster", num: "02", label: "poster design" },
   { id: "social", num: "03", label: "social media" },
-  { id: "photos", num: "04", label: "some photos" },
+  { id: "photos", num: "04", label: "photography" },
   // later: { id: "research", num: "05", label: "research projects" },
 ];
 
@@ -314,7 +314,21 @@ window.PROJECTS = [
     images: [IMG + "esn-1.jpg", IMG + "esn-2.jpg", IMG + "esn-3.jpg", IMG + "esn-4.jpg"],
   },
 
-  /* ---------- 04 some photos ---------- */
+  /* ---------- 04 photography ---------- */
+  {
+    category: "photos",
+    title: "shot on film",
+    tag: "2024/?",
+    cover: IMG + "shot-on-film-4.jpg",
+    blocks: [
+      {
+        title: "shot on film",
+        meta: "2024/?",
+        text: ["been in love with 35mm since 2021, result: priceless memories"],
+      },
+    ],
+    images: [IMG + "shot-on-film-1.jpg", IMG + "shot-on-film-2.jpg", IMG + "shot-on-film-3.jpg", IMG + "shot-on-film-4.jpg", IMG + "shot-on-film-5.jpg", IMG + "shot-on-film-6.jpg", IMG + "shot-on-film-7.jpg", IMG + "shot-on-film-8.jpg"],
+  },
   {
     category: "photos",
     title: "through your eyes",
