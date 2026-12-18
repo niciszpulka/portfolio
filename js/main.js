@@ -2,55 +2,96 @@
   const cats = window.CATEGORIES;
   const projects = window.PROJECTS;
   const tabsEl = document.getElementById("tabs");
-  const gridEl = document.getElementById("grid");
+  const barEl = document.getElementById("catbar");
+  const sectionsEl = document.getElementById("sections");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let activeCat = cats[0].id;
 
-  /* ---------- tabs ---------- */
+  /* ---------- tabs (big ones under "about") + compact bar that follows you while scrolling ---------- */
   cats.forEach((c) => {
     const b = document.createElement("button");
     b.className = "tab";
     b.type = "button";
-    b.setAttribute("role", "tab");
     b.dataset.cat = c.id;
     b.innerHTML = `<span class="tab__num">${c.num}</span><span class="tab__label">${c.label}</span>`;
-    b.addEventListener("click", () => selectCategory(c.id, true));
+    b.addEventListener("click", () => goToCategory(c.id));
     tabsEl.appendChild(b);
+
+    const pill = document.createElement("button");
+    pill.className = "pill";
+    pill.type = "button";
+    pill.dataset.cat = c.id;
+    pill.innerHTML = `<span>${c.num}</span> ${c.label}`;
+    pill.addEventListener("click", () => goToCategory(c.id));
+    barEl.appendChild(pill);
   });
 
-  function selectCategory(id, fromClick) {
+  // mark a category as the current one (big tab grows, pill fills)
+  function selectCategory(id) {
+    if (id === activeCat && tabsEl.querySelector("[aria-current]")) return;
     activeCat = id;
-    tabsEl.querySelectorAll(".tab").forEach((t) => {
+    document.querySelectorAll(".tab, .pill").forEach((t) => {
       const on = t.dataset.cat === id;
-      t.setAttribute("aria-selected", on);
-      if (on && fromClick) t.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
-    });
-    renderGrid();
-    if (fromClick) history.replaceState(null, "", "#work/" + id);
-  }
-
-  /* ---------- grid ---------- */
-  function visibleProjects() {
-    return projects.filter((p) => p.category === activeCat);
-  }
-
-  function renderGrid() {
-    gridEl.innerHTML = "";
-    visibleProjects().forEach((p, i) => {
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = "card";
-      card.style.animationDelay = i * 70 + "ms";
-      card.innerHTML = `
-        <div class="card__media"><img src="${p.cover}" alt="${p.title}" loading="lazy"></div>
-        <h3 class="card__title">${p.title}</h3>
-        <p class="card__tag">${p.tag}</p>`;
-      card.addEventListener("click", () => openModal(projects.indexOf(p)));
-      if (!reduceMotion) addTilt(card.querySelector(".card__media"));
-      gridEl.appendChild(card);
+      if (on) t.setAttribute("aria-current", "true");
+      else t.removeAttribute("aria-current");
+      if (on && t.classList.contains("pill") && barEl.classList.contains("is-visible")) {
+        barEl.scrollTo({ left: t.offsetLeft - barEl.clientWidth / 2 + t.offsetWidth / 2, behavior: "smooth" });
+      }
     });
   }
+
+  function goToCategory(id) {
+    selectCategory(id);
+    document.getElementById("cat-" + id).scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    history.replaceState(null, "", "#work/" + id);
+  }
+
+  /* ---------- all categories, one after another ---------- */
+  cats.forEach((c) => {
+    const sec = document.createElement("section");
+    sec.className = "cat";
+    sec.id = "cat-" + c.id;
+    sec.dataset.cat = c.id;
+    sec.innerHTML = `<h2 class="cat__title reveal"><span class="cat__num">${c.num}</span>${c.label}</h2><div class="grid"></div>`;
+    const grid = sec.querySelector(".grid");
+    projects
+      .filter((p) => p.category === c.id)
+      .forEach((p, i) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "card reveal";
+        card.style.transitionDelay = (i % 3) * 80 + "ms";
+        card.innerHTML = `
+          <div class="card__media"><img src="${p.cover}" alt="${p.title}" loading="lazy"></div>
+          <h3 class="card__title">${p.title}</h3>
+          <p class="card__tag">${p.tag}</p>`;
+        card.addEventListener("click", () => openModal(projects.indexOf(p)));
+        if (!reduceMotion) addTilt(card.querySelector(".card__media"));
+        grid.appendChild(card);
+      });
+    sectionsEl.appendChild(sec);
+  });
+
+  // highlight the category you're scrolling through
+  const spy = new IntersectionObserver(
+    (entries) => entries.forEach((en) => en.isIntersecting && selectCategory(en.target.dataset.cat)),
+    { rootMargin: "-45% 0px -50% 0px" }
+  );
+  document.querySelectorAll(".cat").forEach((el) => spy.observe(el));
+
+  // show the compact bar once the big tabs are scrolled past, while still inside the work section
+  let tabsVisible = true, workVisible = false;
+  const updateBar = () => barEl.classList.toggle("is-visible", !tabsVisible && workVisible);
+  new IntersectionObserver(([en]) => {
+    tabsVisible = en.isIntersecting || en.boundingClientRect.top > 0;
+    updateBar();
+  }).observe(tabsEl);
+  new IntersectionObserver(([en]) => {
+    workVisible = en.isIntersecting;
+    updateBar();
+  }, { rootMargin: "-120px 0px -40% 0px" }).observe(sectionsEl);
+  selectCategory(activeCat);
 
   function addTilt(el) {
     el.addEventListener("pointermove", (e) => {
@@ -192,7 +233,7 @@
   function stepProject(dir) {
     const list = projects;
     const next = (current + dir + list.length) % list.length;
-    if (projects[next].category !== activeCat) selectCategory(projects[next].category);
+    if (projects[next].category !== activeCat) document.getElementById("cat-" + projects[next].category).scrollIntoView();
     openModal(next);
   }
 
@@ -239,17 +280,14 @@
     const [kind, id] = location.hash.slice(1).split("/");
     if (kind === "work" && cats.some((c) => c.id === id)) {
       selectCategory(id);
-      document.getElementById("work").scrollIntoView();
-    }
-    else if (kind === "project") {
+      document.getElementById("cat-" + id).scrollIntoView();
+    } else if (kind === "project") {
       const i = projects.findIndex((p) => slug(p.title) === id);
       if (i >= 0) {
-        selectCategory(projects[i].category);
+        document.getElementById("cat-" + projects[i].category).scrollIntoView();
         openModal(i);
-        return;
       }
-      selectCategory(activeCat);
-    } else selectCategory(activeCat);
+    }
   }
   fromHash();
   window.addEventListener("hashchange", () => location.hash.includes("/") && fromHash());
